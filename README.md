@@ -34,6 +34,7 @@ The browser never sees the API key. The Netlify Function adds it on the server s
 1. In Netlify, choose **Add new site → Import an existing project** and pick this repo. `netlify.toml` already sets the publish folder (`public`) and the functions folder. Leave the build command empty.
 2. Go to **Site configuration → Environment variables** and add:
    - `SUNO_API_KEY`: your sunoapi.org key (required)
+   - `SUNO_API_BASE`: optional. Leave it empty for sunoapi.org. If your key comes from [api.box](https://api.box) (a compatible provider with the same API), set it to `https://apibox.erweima.ai`.
    - `APP_PASSWORD`: optional. When set, visitors must enter this password before they can generate songs, so strangers can't use up your credits.
 3. Redeploy so the function picks up the variables.
 

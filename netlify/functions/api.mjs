@@ -1,7 +1,8 @@
 // Netlify Function: server-side proxy for sunoapi.org.
 // The API key never reaches the browser — set SUNO_API_KEY in Netlify env vars.
 
-const SUNO_BASE = "https://api.sunoapi.org/api/v1";
+// Override with SUNO_API_BASE to use a compatible provider, e.g. https://apibox.erweima.ai (api.box).
+const SUNO_BASE = `${(process.env.SUNO_API_BASE || "https://api.sunoapi.org").replace(/\/+$/, "").replace(/\/api\/v1$/, "")}/api/v1`;
 const MODELS = ["V6", "V6_WILD", "V6_MINI"];
 
 const json = (status, body) =>
