@@ -1,6 +1,6 @@
 # Compose your song with Dr. Cris
 
-A web app where people describe a song and get two full AI-generated tracks, powered by [sunoapi.org](https://docs.sunoapi.org/). Built to deploy on Netlify with no build step.
+A web app where people describe a song and get two full AI-generated tracks, powered by Suno models through [kie.ai](https://docs.kie.ai/) or [sunoapi.org](https://docs.sunoapi.org/). Built to deploy on Netlify with no build step.
 
 ## Features
 
@@ -19,7 +19,7 @@ A web app where people describe a song and get two full AI-generated tracks, pow
 browser (public/)  ──►  /api/*  (netlify/functions/api.mjs)  ──►  https://api.sunoapi.org/api/v1
 ```
 
-The browser never sees the API key. The Netlify Function adds it on the server side and checks inputs before passing requests on. The app gets results by polling `GET /generate/record-info`. Suno's required `callBackUrl` points to `/api/callback`, which just acknowledges the call.
+The browser never sees the API key. The Netlify Function adds it on the server side and checks inputs before passing requests on. The app gets results by polling `GET /generate/record-info`. Suno's required `callBackUrl` points to `/api/callback`, which just acknowledges the call. When `MUSIC_PROVIDER=kie`, the function calls kie.ai's `/jobs/createTask` and `/jobs/recordInfo` instead, and converts the replies into the same format, so the front-end stays the same.
 
 | App route              | Suno endpoint                       |
 | ---------------------- | ----------------------------------- |
@@ -33,7 +33,8 @@ The browser never sees the API key. The Netlify Function adds it on the server s
 
 1. In Netlify, choose **Add new site → Import an existing project** and pick this repo. `netlify.toml` already sets the publish folder (`public`) and the functions folder. Leave the build command empty.
 2. Go to **Site configuration → Environment variables** and add:
-   - `SUNO_API_KEY`: your sunoapi.org key (required)
+   - `SUNO_API_KEY`: your API key (required), from kie.ai, sunoapi.org or api.box.
+   - `MUSIC_PROVIDER`: set to `kie` if your key is from [kie.ai](https://kie.ai/api-key). Leave it empty for sunoapi.org or api.box.
    - `SUNO_API_BASE`: optional. Leave it empty for sunoapi.org. If your key comes from [api.box](https://api.box) (a compatible provider with the same API), set it to `https://apibox.erweima.ai`.
    - `APP_PASSWORD`: optional. When set, visitors must enter this password before they can generate songs, so strangers can't use up your credits.
 3. Redeploy so the function picks up the variables.
