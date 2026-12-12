@@ -16,7 +16,8 @@ const json = (status, body) =>
   });
 
 async function suno(path, { method = "GET", body } = {}) {
-  const key = process.env.SUNO_API_KEY;
+  // Tolerate keys pasted with spaces, quotes or a leading "Bearer ".
+  const key = (process.env.SUNO_API_KEY || "").trim().replace(/^["']|["']$/g, "").replace(/^Bearer\s+/i, "").trim();
   if (!key) {
     return { code: 500, msg: "Server is missing SUNO_API_KEY. Add it in Netlify environment variables." };
   }
@@ -42,7 +43,7 @@ function relay(result) {
   const code = Number(result?.code) || 500;
   const friendly = {
     400: "Invalid parameters.",
-    401: "Unauthorized — check the SUNO_API_KEY.",
+    401: `Unauthorized — the ${PROVIDER === "kie" ? "kie.ai" : "sunoapi.org"} API rejected SUNO_API_KEY.`,
     402: "Out of credits on the music API account.",
     422: "The request could not be processed. Check the inputs.",
     451: "Blocked: the prompt contains restricted content.",
